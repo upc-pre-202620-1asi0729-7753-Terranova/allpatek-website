@@ -416,6 +416,12 @@ function initNavbar() {
     link.addEventListener("click", () => setMenuOpen(nav, menu, toggle, false));
   });
 
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) {
+      setMenuOpen(nav, menu, toggle, false);
+    }
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || !menu.classList.contains("is-open")) return;
     setMenuOpen(nav, menu, toggle, false);
