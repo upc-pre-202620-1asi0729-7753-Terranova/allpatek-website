@@ -412,7 +412,7 @@ function initNavbar() {
     setMenuOpen(nav, menu, toggle, !menu.classList.contains("is-open"));
   });
 
-  menu.querySelectorAll("a").forEach((link) => {
+  nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(nav, menu, toggle, false));
   });
 
