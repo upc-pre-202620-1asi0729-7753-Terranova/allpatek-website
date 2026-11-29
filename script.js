@@ -404,12 +404,22 @@ function initNavbar() {
   paintOnScroll();
   window.addEventListener("scroll", paintOnScroll, { passive: true });
 
+  window.matchMedia("(max-width: 1100px)").addEventListener("change", () => {
+    setMenuOpen(nav, menu, toggle, false);
+  });
+
   toggle.addEventListener("click", () => {
     setMenuOpen(nav, menu, toggle, !menu.classList.contains("is-open"));
   });
 
-  menu.querySelectorAll("a").forEach((link) => {
+  nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(nav, menu, toggle, false));
+  });
+
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) {
+      setMenuOpen(nav, menu, toggle, false);
+    }
   });
 
   document.addEventListener("keydown", (event) => {
@@ -594,7 +604,9 @@ function initTeamCarousel() {
   function goTo(index) {
     const max = getMaxIndex();
     current = Math.max(0, Math.min(index, max));
-    track.style.transform = `translateX(-${current * getStep()}px)`;
+    const endOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    const offset = Math.min(current * getStep(), endOffset);
+    track.style.transform = `translateX(-${offset}px)`;
     updateDots(current);
   }
 
@@ -641,11 +653,17 @@ function initTeamCarousel() {
     }
   });
 
-  let touchStartX = 0;
-  viewport.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  viewport.addEventListener("touchend",   (e) => {
-    const diff = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) { stopAuto(); goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+  let startTouch;
+  viewport.addEventListener("touchstart", (e) => {
+    startTouch = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  viewport.addEventListener("touchend", (e) => {
+    const endTouch = e.changedTouches[0];
+    if (!startTouch || startTouch.identifier !== endTouch.identifier) return;
+    const diff = startTouch.clientX - endTouch.clientX;
+    const vertical = Math.abs(startTouch.clientY - endTouch.clientY);
+    startTouch = null;
+    if (Math.abs(diff) > 40 && Math.abs(diff) > vertical) { stopAuto(); goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
   }, { passive: true });
 
   motionPreference.addEventListener("change", (event) => {

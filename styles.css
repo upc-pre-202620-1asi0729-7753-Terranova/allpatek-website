@@ -342,6 +342,10 @@ ol {
   cursor: pointer;
 }
 
+@media (pointer: coarse) {
+  .lang__btn { min-height: 44px; min-width: 44px; }
+}
+
 .lang__btn.is-active {
   background: var(--green);
   color: var(--white);
@@ -407,6 +411,14 @@ ol {
   .nav.is-open .nav__cta {
     display: inline-flex;
   }
+}
+@media (max-width: 480px) {
+  .nav { gap: 6px; padding-inline: 10px; }
+  .nav .logo { gap: 4px; }
+  .nav .logo__img { width: 32px; }
+  .nav .logo__text { font-size: 18px; }
+  .nav .lang { margin-left: 0; }
+  .nav__toggle { padding-inline: 10px; }
 }
 /* Hero */
 .hero,
@@ -535,13 +547,16 @@ ol {
 
 @media (max-width: 640px) {
   .hero {
-    padding: calc(var(--nav-h, 56px) + 24px) 20px 32px;
+    padding: 32px 20px;
   }
 
   .hero__content {
     gap: 20px;
   }
 
+}
+
+@media (max-width: 760px) {
   .hero .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
@@ -918,6 +933,7 @@ ol {
 
 .plan__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -993,10 +1009,6 @@ ol {
   width: 100%;
   height: 100%;
   border: 0;
-}
-
-.team-video__frame {
-  min-height: 202px;
 }
 
 .team-video__links {
@@ -1545,6 +1557,8 @@ ol {
 
   /* Header */
   .nav {
+    max-height: 100dvh;
+    overflow-y: auto;
     flex-wrap: wrap;
   }
 
@@ -1613,6 +1627,8 @@ ol {
 }
 
 @media (max-width: 700px) {
+  .form input { font-size: 16px; }
+
   /* Footer legal line */
   .footer__copy {
     display: flex;
@@ -1657,7 +1673,15 @@ ol {
   .review {
     width: 100%;
     max-width: 340px;
+    height: auto;
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
+
+  .review__photo { position: static; grid-area: 1 / 2 / 3 / 3; width: 100%; }
+  .review__body { grid-area: 1 / 1; width: auto; }
+  .review h3 { position: static; grid-area: 2 / 1; align-self: end; padding: 12px; }
 
   /* Plans */
   .plan {
@@ -1671,10 +1695,6 @@ ol {
     gap: 28px;
   }
 
-  /* Team marquee — slightly smaller cards on mobile */
-  .member {
-    width: 160px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1716,5 +1736,3 @@ ol {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
-
-
