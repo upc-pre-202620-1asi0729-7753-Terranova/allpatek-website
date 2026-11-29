@@ -342,6 +342,10 @@ ol {
   cursor: pointer;
 }
 
+@media (pointer: coarse) {
+  .lang__btn { min-height: 44px; min-width: 44px; }
+}
+
 .lang__btn.is-active {
   background: var(--green);
   color: var(--white);
