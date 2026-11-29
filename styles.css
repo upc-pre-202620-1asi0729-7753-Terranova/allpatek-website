@@ -1670,7 +1670,15 @@ ol {
   .review {
     width: 100%;
     max-width: 340px;
+    height: auto;
+    min-height: 300px;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
+
+  .review__photo { position: static; grid-area: 1 / 2 / 3 / 3; width: 100%; }
+  .review__body { grid-area: 1 / 1; width: auto; }
+  .review h3 { position: static; grid-area: 2 / 1; align-self: end; padding: 12px; }
 
   /* Plans */
   .plan {
