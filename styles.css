@@ -995,10 +995,6 @@ ol {
   border: 0;
 }
 
-.team-video__frame {
-  min-height: 202px;
-}
-
 .team-video__links {
   display: flex;
   flex-wrap: wrap;
@@ -1716,5 +1712,3 @@ ol {
   outline: 2px solid var(--mint);
   outline-offset: 3px;
 }
-
-
