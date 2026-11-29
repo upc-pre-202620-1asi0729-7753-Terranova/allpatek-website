@@ -404,6 +404,10 @@ function initNavbar() {
   paintOnScroll();
   window.addEventListener("scroll", paintOnScroll, { passive: true });
 
+  window.matchMedia("(max-width: 1100px)").addEventListener("change", () => {
+    setMenuOpen(nav, menu, toggle, false);
+  });
+
   toggle.addEventListener("click", () => {
     setMenuOpen(nav, menu, toggle, !menu.classList.contains("is-open"));
   });
