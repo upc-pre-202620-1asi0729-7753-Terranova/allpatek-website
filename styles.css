@@ -408,6 +408,14 @@ ol {
     display: inline-flex;
   }
 }
+@media (max-width: 480px) {
+  .nav { gap: 6px; padding-inline: 10px; }
+  .nav .logo { gap: 4px; }
+  .nav .logo__img { width: 32px; }
+  .nav .logo__text { font-size: 18px; }
+  .nav .lang { margin-left: 0; }
+  .nav__toggle { padding-inline: 10px; }
+}
 /* Hero */
 .hero,
 .hero * {
