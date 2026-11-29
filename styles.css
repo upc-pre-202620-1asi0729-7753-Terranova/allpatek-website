@@ -1627,6 +1627,8 @@ ol {
 }
 
 @media (max-width: 700px) {
+  .form input { font-size: 16px; }
+
   /* Footer legal line */
   .footer__copy {
     display: flex;
