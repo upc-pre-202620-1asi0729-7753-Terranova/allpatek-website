@@ -604,7 +604,9 @@ function initTeamCarousel() {
   function goTo(index) {
     const max = getMaxIndex();
     current = Math.max(0, Math.min(index, max));
-    track.style.transform = `translateX(-${current * getStep()}px)`;
+    const endOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    const offset = Math.min(current * getStep(), endOffset);
+    track.style.transform = `translateX(-${offset}px)`;
     updateDots(current);
   }
 
