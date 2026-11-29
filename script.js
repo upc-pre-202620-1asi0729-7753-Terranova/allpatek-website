@@ -653,11 +653,17 @@ function initTeamCarousel() {
     }
   });
 
-  let touchStartX = 0;
-  viewport.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  viewport.addEventListener("touchend",   (e) => {
-    const diff = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) { stopAuto(); goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+  let startTouch;
+  viewport.addEventListener("touchstart", (e) => {
+    startTouch = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  viewport.addEventListener("touchend", (e) => {
+    const endTouch = e.changedTouches[0];
+    if (!startTouch || startTouch.identifier !== endTouch.identifier) return;
+    const diff = startTouch.clientX - endTouch.clientX;
+    const vertical = Math.abs(startTouch.clientY - endTouch.clientY);
+    startTouch = null;
+    if (Math.abs(diff) > 40 && Math.abs(diff) > vertical) { stopAuto(); goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
   }, { passive: true });
 
   motionPreference.addEventListener("change", (event) => {
