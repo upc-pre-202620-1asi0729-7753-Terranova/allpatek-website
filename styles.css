@@ -1695,10 +1695,6 @@ ol {
     gap: 28px;
   }
 
-  /* Team marquee — slightly smaller cards on mobile */
-  .member {
-    width: 160px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
