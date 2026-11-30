@@ -5,21 +5,27 @@ const STORAGE_KEY = "allpatek-lang";
 const MESSAGES = {
   en_US: {
     "meta.title": "ALLPATEK — Guaranteed agricultural production",
+    "meta.description": "ALLPATEK — Guaranteed agricultural production from land to business.",
     "a11y.skip": "Skip to main content",
     "nav.aria": "Primary",
     "nav.home": "ALLPATEK home",
     "nav.menu": "Menu",
     "nav.menuAria": "Open menu",
+    "nav.menuClose": "Close menu",
     "nav.services": "Services",
     "nav.how": "How it works",
     "nav.reviews": "Testimonials",
     "nav.plans": "Plans",
+    "nav.team": "Team",
     "nav.contact": "Contact",
     "nav.cta": "Get Started",
     "lang.aria": "Language",
-    "coming.meta": "ALLPATEK — Coming soon",
-    "coming.title": "The web platform will be here very soon",
+    "coming.meta": "ALLPATEK — Web platform",
+    "coming.kicker": "Platform",
+    "coming.title": "Access the ALLPATEK web platform",
+    "coming.lead": "Explore plots, contracts, climate alerts, and milestone tracking.",
     "coming.back": "Back to landing",
+    "coming.open": "Open web platform",
 
     "hero.title": "Guaranteed agricultural production, from land to your business",
     "hero.lead":
@@ -100,10 +106,14 @@ const MESSAGES = {
     "team.lead":
       "Engineers and specialists who make a secure, traceable, and scalable agricultural architecture possible.",
     "team.role": "Software Engineering",
+    "team.carouselNav": "Team carousel navigation",
+    "team.slide": "Slide {current} of {total}",
     "teamVideo.title": "About the Team",
     "teamVideo.lead":
       "Meet the engineers and specialists who design ALLPATEK to connect buyers with farmers through a secure, traceable, and scalable platform.",
     "teamVideo.iframeTitle": "ALLPATEK — About the Team",
+    "teamVideo.youtubeLink": "Watch on YouTube",
+    "teamVideo.streamLink": "Watch on Microsoft Stream",
     "contact.title": "Request Your Technical Proposal",
     "contact.lead": "Get the cost breakdown and escrow model in your inbox.",
     "contact.formTitle": "Request Information",
@@ -133,26 +143,39 @@ const MESSAGES = {
     "footer.contact": "Contact & Hours",
     "footer.address": "Av. Principal 123, Lima",
     "footer.hours": "Monday to Friday, 8:00 AM - 6:00 PM",
-    "footer.copy":
-      "© 2026 ALLPATEK. All rights reserved. | Terms and Conditions | Privacy Policy | Complaints Book",
+    "footer.follow": "Follow us",
+    "footer.social.facebook": "ALLPATEK on Facebook",
+    "footer.social.instagram": "ALLPATEK on Instagram",
+    "footer.social.linkedin": "ALLPATEK on LinkedIn",
+    "footer.social.youtube": "ALLPATEK on YouTube",
+    "footer.rights": "© 2026 ALLPATEK. All rights reserved.",
+    "footer.terms": "Terms and Conditions",
+    "footer.privacy": "Privacy Policy",
+    "footer.complaints": "Complaints Book",
   },
   es_419: {
     "meta.title": "ALLPATEK — Producción agrícola garantizada",
+    "meta.description": "ALLPATEK — Producción agrícola garantizada, de la tierra al negocio.",
     "a11y.skip": "Saltar al contenido principal",
     "nav.aria": "Principal",
     "nav.home": "Inicio ALLPATEK",
     "nav.menu": "Menú",
     "nav.menuAria": "Abrir menú",
+    "nav.menuClose": "Cerrar menú",
     "nav.services": "Servicios",
     "nav.how": "¿Cómo funciona?",
     "nav.reviews": "Testimonios",
     "nav.plans": "Planes",
+    "nav.team": "Equipo",
     "nav.contact": "Contacto",
     "nav.cta": "Empieza Ahora",
     "lang.aria": "Idioma",
-    "coming.meta": "ALLPATEK — Muy pronto",
-    "coming.title": "Aquí estará la plataforma web muy pronto",
+    "coming.meta": "ALLPATEK — Plataforma web",
+    "coming.kicker": "Plataforma",
+    "coming.title": "Accede a la plataforma web de ALLPATEK",
+    "coming.lead": "Consulta parcelas, contratos, alertas climáticas y el seguimiento de hitos.",
     "coming.back": "Volver al landing",
+    "coming.open": "Acceder a la plataforma",
 
     "hero.title": "Producción agrícola garantizada, de la tierra a tu negocio",
     "hero.lead":
@@ -235,10 +258,14 @@ const MESSAGES = {
     "team.lead":
       "Ingenieros y especialistas que hacen posible una arquitectura agrícola segura, trazable y escalable.",
     "team.role": "Ingeniería de Software",
+    "team.carouselNav": "Navegación del carrusel del equipo",
+    "team.slide": "Diapositiva {current} de {total}",
     "teamVideo.title": "Sobre el Equipo",
     "teamVideo.lead":
       "Conoce a los ingenieros y especialistas que diseñan ALLPATEK para conectar compradores con agricultores a través de una plataforma segura, trazable y escalable.",
     "teamVideo.iframeTitle": "ALLPATEK — Sobre el Equipo",
+    "teamVideo.youtubeLink": "Ver en YouTube",
+    "teamVideo.streamLink": "Ver en Microsoft Stream",
     "contact.title": "Solicita tu Propuesta Técnica",
     "contact.lead": "Recibe el desglose de costos y el modelo de custodia en tu correo.",
     "contact.formTitle": "Solicitar Información",
@@ -268,14 +295,32 @@ const MESSAGES = {
     "footer.contact": "Contacto y Horarios",
     "footer.address": "Av. Principal 123, Lima",
     "footer.hours": "Lunes a Viernes, 8:00 - 18:00",
-    "footer.copy":
-      "© 2026 ALLPATEK. Todos los derechos reservados. | Términos y Condiciones | Política de Privacidad | Libro de Reclamaciones",
+    "footer.follow": "Síguenos",
+    "footer.social.facebook": "ALLPATEK en Facebook",
+    "footer.social.instagram": "ALLPATEK en Instagram",
+    "footer.social.linkedin": "ALLPATEK en LinkedIn",
+    "footer.social.youtube": "ALLPATEK en YouTube",
+    "footer.rights": "© 2026 ALLPATEK. Todos los derechos reservados.",
+    "footer.terms": "Términos y Condiciones",
+    "footer.privacy": "Política de Privacidad",
+    "footer.complaints": "Libro de Reclamaciones",
+  },
+};
+
+// Legal PDFs available in each language
+const LEGAL_FILES = {
+  en_US: {
+    terms: "assets/legal/allpatek-terms-and-conditions-en.pdf",
+    privacy: "assets/legal/allpatek-privacy-policy-en.pdf",
+  },
+  es_419: {
+    terms: "assets/legal/allpatek-terminos-y-condiciones-es.pdf",
+    privacy: "assets/legal/allpatek-politica-de-privacidad-es.pdf",
   },
 };
 
 let currentLang = DEFAULT_LANG;
-const KEY_RE = /\{([a-z0-9.]+)\}/gi;
-const ATTRS = ["placeholder", "aria-label", "alt", "title"];
+const ATTRS = ["placeholder", "aria-label", "alt", "title", "content"];
 
 function $(selector, root = document) {
   return root.querySelector(selector);
@@ -285,59 +330,47 @@ function t(key) {
   return MESSAGES[currentLang][key] || MESSAGES[DEFAULT_LANG][key] || key;
 }
 
-// Replace {key} placeholders with the active language
-function fillKeys(text) {
-  return text.replace(KEY_RE, (_, key) => t(key));
-}
-
 function applyTranslations(lang) {
-  if (!MESSAGES[lang]) return;
+  if (!Object.hasOwn(MESSAGES, lang)) return;
   currentLang = lang;
-  localStorage.setItem(STORAGE_KEY, lang);
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {}
   document.documentElement.lang = lang === "es_419" ? "es-419" : "en";
 
-  // Keep the original {key} template so the language can be switched
-  document.querySelectorAll("body, body *").forEach((el) => {
-    if (el.closest("script, style")) return;
-
-    el.childNodes.forEach((node) => {
-      if (node.nodeType !== Node.TEXT_NODE) return;
-      if (!node._i18nTpl && !/\{[a-z0-9.]+\}/i.test(node.nodeValue)) return;
-      if (!node._i18nTpl) node._i18nTpl = node.nodeValue;
-      node.nodeValue = fillKeys(node._i18nTpl);
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.getAttribute("data-i18n"));
+  });
+  ATTRS.forEach((attr) => {
+    document.querySelectorAll(`[data-i18n-${attr}]`).forEach((el) => {
+      el.setAttribute(attr, t(el.getAttribute(`data-i18n-${attr}`)));
     });
   });
 
-  // Translate attributes that may contain {key}
-  document.querySelectorAll("body *").forEach((el) => {
-    ATTRS.forEach((attr) => {
-      const current = el.getAttribute(attr);
-      if (!current) return;
-
-      const storeKey = `_i18n_${attr}`;
-      if (!el[storeKey] && !/\{[a-z0-9.]+\}/i.test(current)) return;
-      if (!el[storeKey]) el[storeKey] = current;
-      el.setAttribute(attr, fillKeys(el[storeKey]));
-    });
+  // Point the legal links to the PDF in the active language
+  document.querySelectorAll("[data-legal]").forEach((link) => {
+    const file = LEGAL_FILES[lang][link.getAttribute("data-legal")];
+    if (file) link.setAttribute("href", file);
   });
-
-  // Translate the document title
-  const titleEl = document.querySelector("title");
-  if (titleEl) {
-    if (!titleEl._i18nTpl) titleEl._i18nTpl = titleEl.textContent;
-    document.title = fillKeys(titleEl._i18nTpl);
-  }
 
   document.querySelectorAll(".lang__btn").forEach((btn) => {
     const active = btn.getAttribute("data-lang") === lang;
     btn.classList.toggle("is-active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+
+  const statusEl = $(".form__status");
+  if (statusEl?.dataset.statusKey) {
+    statusEl.textContent = t(statusEl.dataset.statusKey);
+  }
 }
 
 function initI18n() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  const lang = MESSAGES[saved] ? saved : DEFAULT_LANG;
+  let saved = null;
+  try {
+    saved = localStorage.getItem(STORAGE_KEY);
+  } catch {}
+  const lang = Object.hasOwn(MESSAGES, saved) ? saved : DEFAULT_LANG;
   applyTranslations(lang);
 
   document.querySelectorAll(".lang__btn").forEach((btn) => {
@@ -354,6 +387,8 @@ function setMenuOpen(nav, menu, toggle, isOpen) {
   menu.classList.toggle("is-open", isOpen);
   nav.classList.toggle("is-open", isOpen);
   toggle.setAttribute("aria-expanded", String(isOpen));
+  toggle.setAttribute("data-i18n-aria-label", isOpen ? "nav.menuClose" : "nav.menuAria");
+  toggle.setAttribute("aria-label", t(isOpen ? "nav.menuClose" : "nav.menuAria"));
 }
 
 function initNavbar() {
@@ -369,28 +404,57 @@ function initNavbar() {
   paintOnScroll();
   window.addEventListener("scroll", paintOnScroll, { passive: true });
 
+  window.matchMedia("(max-width: 1100px)").addEventListener("change", () => {
+    setMenuOpen(nav, menu, toggle, false);
+  });
+
   toggle.addEventListener("click", () => {
     setMenuOpen(nav, menu, toggle, !menu.classList.contains("is-open"));
   });
 
-  menu.querySelectorAll("a").forEach((link) => {
+  nav.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => setMenuOpen(nav, menu, toggle, false));
+  });
+
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget)) {
+      setMenuOpen(nav, menu, toggle, false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.classList.contains("is-open")) return;
+    setMenuOpen(nav, menu, toggle, false);
+    toggle.focus();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!menu.classList.contains("is-open")) return;
+    if (nav.contains(event.target)) return;
+    setMenuOpen(nav, menu, toggle, false);
   });
 }
 
-/* Contact form — same request riupa already uses with n8n */
+/* Contact form */
 const N8N_WEBHOOK_URL = "https://foyer-phonics-pyromania.ngrok-free.dev/webhook/733acc37-f55b-4749-b3b5-e9cd7ad7c334";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[\d\s().-]{7,20}$/;
 
 function isValidField(input) {
   const value = input.value.trim();
   if (!value) return false;
   if (input.type === "email") return EMAIL_PATTERN.test(value);
+  if (input.type === "tel") {
+    const digits = value.replace(/\D/g, "");
+    return PHONE_PATTERN.test(value) && digits.length >= 7 && digits.length <= 15;
+  }
+  if (input.type === "text") return value.length >= 2;
   return true;
 }
 
-function showFormStatus(statusEl, message, type) {
-  statusEl.textContent = message;
+function showFormStatus(statusEl, key, type) {
+  statusEl.dataset.statusKey = key;
+  statusEl.textContent = t(key);
   statusEl.className = `form__status form__status--${type}`;
 }
 
@@ -400,26 +464,45 @@ function initContactForm() {
   const button = form?.querySelector('[type="submit"]');
   if (!form || !statusEl || !button) return;
 
-  const label = [...button.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
+  form.querySelectorAll("input").forEach((input) => {
+    input.addEventListener("input", () => {
+      if (isValidField(input)) {
+        input.closest("label")?.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      }
+    });
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const fields = [...form.querySelectorAll("input")];
-    const isValid = fields.every((input) => {
+    const fieldValidity = fields.map((input) => {
       const ok = isValidField(input);
       input.closest("label")?.classList.toggle("is-invalid", !ok);
+      if (ok) {
+        input.removeAttribute("aria-invalid");
+        input.removeAttribute("aria-describedby");
+      } else {
+        input.setAttribute("aria-invalid", "true");
+        input.setAttribute("aria-describedby", "contact-status");
+      }
       return ok;
     });
+    const isValid = fieldValidity.every(Boolean);
 
     if (!isValid) {
-      showFormStatus(statusEl, t("contact.error"), "error");
+      fields[fieldValidity.indexOf(false)].focus();
+      showFormStatus(statusEl, "contact.error", "error");
       return;
     }
 
     button.disabled = true;
-    if (label) label.nodeValue = t("contact.sending");
+    button.setAttribute("data-i18n", "contact.sending");
+    button.textContent = t("contact.sending");
     statusEl.textContent = "";
+    delete statusEl.dataset.statusKey;
 
     const payload = {
       nombres: form.nombres.value.trim(),
@@ -438,20 +521,203 @@ function initContactForm() {
 
       if (!response.ok) throw new Error("Error en la respuesta del servidor");
 
-      showFormStatus(statusEl, t("contact.ok"), "ok");
+      showFormStatus(statusEl, "contact.ok", "ok");
       form.reset();
     } catch (error) {
-      showFormStatus(statusEl, t("contact.networkError"), "error");
+      showFormStatus(statusEl, "contact.networkError", "error");
       console.error("Error:", error);
     } finally {
       button.disabled = false;
-      if (label) label.nodeValue = t("contact.submit");
+      button.setAttribute("data-i18n", "contact.submit");
+      button.textContent = t("contact.submit");
     }
   });
+}
+
+/* ── Team step-carousel ─────────────────────────────────────── */
+function initTeamCarousel() {
+  const carousel = document.querySelector(".team-carousel");
+  if (!carousel) return;
+
+  const viewport = carousel.querySelector(".team-viewport");
+  const track    = carousel.querySelector(".team-track");
+  const dotsWrap = carousel.querySelector(".team-dots");
+  const members  = [...track.querySelectorAll(".member")];
+  const total    = members.length;
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduceMotion = motionPreference.matches;
+
+  let current   = 0;
+  let autoTimer = null;
+  let pointerInside = false;
+  let focusInside = false;
+  let dots      = [];
+
+  carousel.setAttribute("tabindex", "0");
+
+  /* ── helpers ── */
+  function getStep() {
+    const gap = parseInt(getComputedStyle(track).gap) || 24;
+    return members[0].offsetWidth + gap;
+  }
+
+  function getMaxIndex() {
+    const viewW = viewport.clientWidth;
+    const step  = getStep();
+    return Math.max(0, Math.ceil((total * step - (parseInt(getComputedStyle(track).gap) || 24) - viewW) / step));
+  }
+
+  function slideLabel(index, count) {
+    return t("team.slide")
+      .replace("{current}", String(index + 1))
+      .replace("{total}", String(count));
+  }
+
+  /* ── dots ── */
+  function buildDots() {
+    if (!dotsWrap) return;
+    dotsWrap.innerHTML = "";
+    dots = [];
+    const count = getMaxIndex() + 1;
+    for (let i = 0; i < count; i++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "team-dot" + (i === current ? " is-active" : "");
+      btn.setAttribute("aria-label", slideLabel(i, count));
+      btn.setAttribute("aria-pressed", String(i === current));
+      btn.addEventListener("click", () => { stopAuto(); goTo(i); startAuto(); });
+      dotsWrap.appendChild(btn);
+      dots.push(btn);
+    }
+  }
+
+  function updateDots(idx) {
+    const count = dots.length;
+    dots.forEach((d, i) => {
+      d.classList.toggle("is-active", i === idx);
+      d.setAttribute("aria-label", slideLabel(i, count));
+      d.setAttribute("aria-pressed", String(i === idx));
+    });
+  }
+
+  /* ── navigation ── */
+  function goTo(index) {
+    const max = getMaxIndex();
+    current = Math.max(0, Math.min(index, max));
+    const endOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    const offset = Math.min(current * getStep(), endOffset);
+    track.style.transform = `translateX(-${offset}px)`;
+    updateDots(current);
+  }
+
+  function next() {
+    goTo(current >= getMaxIndex() ? 0 : current + 1);
+  }
+
+  /* ── auto-play ── */
+  function startAuto() {
+    if (reduceMotion || pointerInside || focusInside || autoTimer) return;
+    autoTimer = setInterval(next, 3200);
+  }
+
+  function stopAuto() {
+    clearInterval(autoTimer);
+    autoTimer = null;
+  }
+
+  carousel.addEventListener("mouseenter", () => {
+    pointerInside = true;
+    stopAuto();
+  });
+  carousel.addEventListener("mouseleave", () => {
+    pointerInside = false;
+    startAuto();
+  });
+  carousel.addEventListener("focusin", () => {
+    focusInside = true;
+    stopAuto();
+  });
+  carousel.addEventListener("focusout", (event) => {
+    focusInside = carousel.contains(event.relatedTarget);
+    startAuto();
+  });
+  carousel.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stopAuto();
+      next();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stopAuto();
+      goTo(current - 1);
+    }
+  });
+
+  let startTouch;
+  viewport.addEventListener("touchstart", (e) => {
+    startTouch = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
+  viewport.addEventListener("touchend", (e) => {
+    const endTouch = e.changedTouches[0];
+    if (!startTouch || startTouch.identifier !== endTouch.identifier) return;
+    const diff = startTouch.clientX - endTouch.clientX;
+    const vertical = Math.abs(startTouch.clientY - endTouch.clientY);
+    startTouch = null;
+    if (Math.abs(diff) > 40 && Math.abs(diff) > vertical) { stopAuto(); goTo(diff > 0 ? current + 1 : current - 1); startAuto(); }
+  }, { passive: true });
+
+  motionPreference.addEventListener("change", (event) => {
+    reduceMotion = event.matches;
+    if (reduceMotion) stopAuto();
+    else startAuto();
+  });
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { buildDots(); goTo(Math.min(current, getMaxIndex())); }, 160);
+  });
+
+  document.querySelectorAll(".lang__btn").forEach((btn) => {
+    btn.addEventListener("click", () => buildDots());
+  });
+
+  buildDots();
+  startAuto();
+}
+
+/* ── Active nav link (IntersectionObserver) ─────────────────── */
+function initActiveNav() {
+  const sections = [...document.querySelectorAll("section[id]")];
+  const navLinks = [...document.querySelectorAll(".nav__links a[href^='#']")];
+  if (!sections.length || !navLinks.length) return;
+
+  function setActive(id) {
+    navLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else        link.removeAttribute("aria-current");
+    });
+  }
+
+  // Use IntersectionObserver: mark a section active when it crosses the top 40% of the viewport
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: "-96px 0px -50% 0px", threshold: 0 }
+  );
+
+  sections.forEach((s) => observer.observe(s));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   initI18n();
   initNavbar();
   initContactForm();
+  initTeamCarousel();
+  initActiveNav();
 });
